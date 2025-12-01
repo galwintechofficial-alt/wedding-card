@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gift Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+<div class="center-card">
+    <h2>Thank you, {{ name }} 🤍</h2>
+    <p>You have chosen to gift <strong>₹{{ amount }}</strong> for <strong>{{ side }}</strong> side.</p>
+    <p>Now complete your payment using any UPI app.</p>
+
+    <div class="upi-section">
+        <p>1️⃣ Scan this QR in UPI app</p>
+        <img src="{{ url_for('static', filename='upi_payment_qr.png') }}" class="qr-img" alt="UPI QR">
+
+        <p>or</p>
+
+        <p>2️⃣ Click this button from mobile:</p>
+        <a href="{{ upi_url }}" class="btn primary full">Open in UPI App</a>
+    </div>
+
+    <p class="note">After payment, your blessings will be recorded by the family. ❤️</p>
+
+    <a href="{{ url_for('home') }}" class="link-back">← Back to Invitation</a>
+</div>
+</body>
+</html>

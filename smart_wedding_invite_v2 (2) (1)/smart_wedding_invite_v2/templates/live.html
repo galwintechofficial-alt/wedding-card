@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wedding Live – {{ groom }} ❤️ {{ bride }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+<div class="center-card live-card">
+    <h2>📺 Wedding Live – {{ groom }} ❤️ {{ bride }}</h2>
+
+    {% if available %}
+        <p>The wedding is live now. Enjoy the celebration!</p>
+        <div class="video-wrapper">
+            <iframe width="100%" height="260"
+                    src="{{ youtube_live_embed }}"
+                    title="Wedding Live"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    {% else %}
+        <p class="note">
+            Live will be available between<br>
+            <strong>{{ start.strftime("%d-%m-%Y %I:%M %p") }}</strong> and
+            <strong>{{ end.strftime("%d-%m-%Y %I:%M %p") }}</strong>.
+        </p>
+        <p>Please come back during that time to watch the wedding live. 🤍</p>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="link-back">← Back to Invitation</a>
+</div>
+</body>
+</html>

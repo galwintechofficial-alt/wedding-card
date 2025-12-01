@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Send Gift / Mai – {{ groom }} ❤️ {{ bride }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+<div class="center-card">
+    <h2>💝 Gift / Mai for {{ groom }} ❤️ {{ bride }}</h2>
+    <form method="POST" class="form">
+        <label>Your Name</label>
+        <input name="name" placeholder="Enter your name" required>
+
+        <label>For Whom</label>
+        <select name="side" required>
+            <option value="Ponnu">Ponnu Side</option>
+            <option value="Mapla">Mapla Side</option>
+        </select>
+
+        <label>Amount (₹)</label>
+        <input name="amount" type="number" min="1" placeholder="Enter amount" required>
+
+        <button type="submit" class="btn primary full">Proceed to UPI</button>
+    </form>
+    <a href="{{ url_for('home') }}" class="link-back">← Back to Invitation</a>
+</div>
+</body>
+</html>

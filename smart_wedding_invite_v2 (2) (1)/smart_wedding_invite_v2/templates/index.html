@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ groom }} ❤️ {{ bride }} – Smart Invitation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+<div class="invite-container">
+    <div class="invite-card">
+        <div class="ribbon">Wedding Invite</div>
+        <h1 class="names">{{ groom }} <span>❤️</span> {{ bride }}</h1>
+        <p class="tagline">Together with their families<br>cordially invite you to their wedding</p>
+
+        <div class="photo-frame">
+            <img src="{{ url_for('static', filename='couple_sample.jpg') }}" alt="Couple Photo">
+        </div>
+
+        <p class="date">On {{ wedding_date }}</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('live') }}" class="btn primary">📺 Watch Live</a>
+            <a href="{{ url_for('pay') }}" class="btn secondary">💝 Send Mai / Gift</a>
+        </div>
+
+        <div class="qr-section">
+            <p class="qr-text">Scan for Live + Gift</p>
+            <img src="{{ url_for('static', filename='invite_qr.png') }}" class="qr-img" alt="Invitation QR">
+        </div>
+
+        <p class="footer-note">Please bless the couple with your love & presence</p>
+    </div>
+</div>
+</body>
+</html>

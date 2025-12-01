@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cameraman Live Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+<div class="center-card">
+    <h2>🎥 Cameraman Live Panel</h2>
+    <p>Use this from your mobile. Open YouTube Live and start streaming to the couple's channel.</p>
+    <p>Make sure the live is public/unlisted so guests can watch.</p>
+
+    <div class="video-wrapper">
+        <iframe src="https://studio.youtube.com" width="100%" height="260"></iframe>
+    </div>
+
+    <p class="note">Once live starts on YouTube, it will automatically show in the guest live page.</p>
+
+    <a href="{{ url_for('home') }}" class="link-back">← Back to Invitation</a>
+</div>
+</body>
+</html>
